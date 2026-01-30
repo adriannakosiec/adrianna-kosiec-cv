@@ -1,0 +1,806 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Adrianna Kosiec - Interactive CV</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&family=Press+Start+2P&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Space Grotesk', sans-serif;
+            overflow-x: hidden;
+            background: #000;
+        }
+        
+        /* Section 1 - Welcome */
+        .section-welcome {
+            height: 100vh;
+            background: linear-gradient(135deg, #FF1744 0%, #F50057 50%, #E91E63 100%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .sparkles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+        
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; transform: scale(0); }
+            50% { opacity: 1; transform: scale(1); }
+        }
+        
+        .character {
+            width: 200px;
+            height: 300px;
+            position: relative;
+            animation: wave 1s ease-in-out infinite;
+        }
+        
+        @keyframes wave {
+            0%, 100% { transform: rotate(-5deg); }
+            50% { transform: rotate(5deg); }
+        }
+        
+        /* Simple character drawing */
+        .char-head {
+            width: 80px;
+            height: 80px;
+            background: #FFD7A8;
+            border-radius: 50%;
+            position: absolute;
+            top: 20px;
+            left: 60px;
+            border: 3px solid #000;
+        }
+        
+        .char-hair {
+            width: 90px;
+            height: 50px;
+            background: #FFD700;
+            border-radius: 50% 50% 0 0;
+            position: absolute;
+            top: 15px;
+            left: 55px;
+            border: 3px solid #000;
+            border-bottom: none;
+        }
+        
+        .char-eyes {
+            position: absolute;
+            top: 45px;
+            left: 70px;
+            display: flex;
+            gap: 20px;
+        }
+        
+        .eye {
+            width: 10px;
+            height: 10px;
+            background: #000;
+            border-radius: 50%;
+        }
+        
+        .char-mouth {
+            width: 30px;
+            height: 15px;
+            border: 3px solid #FF1744;
+            border-top: none;
+            border-radius: 0 0 50% 50%;
+            position: absolute;
+            top: 70px;
+            left: 85px;
+        }
+        
+        .char-body {
+            width: 100px;
+            height: 80px;
+            background: #000;
+            position: absolute;
+            top: 110px;
+            left: 50px;
+            border-radius: 10px;
+            border: 3px solid #000;
+        }
+        
+        .acdc-text {
+            position: absolute;
+            top: 130px;
+            left: 65px;
+            color: #FF1744;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 10px;
+            font-weight: bold;
+        }
+        
+        .char-shorts {
+            width: 100px;
+            height: 50px;
+            background: #fff;
+            position: absolute;
+            top: 190px;
+            left: 50px;
+            border-radius: 5px;
+            border: 3px solid #000;
+        }
+        
+        .char-legs {
+            display: flex;
+            gap: 20px;
+            position: absolute;
+            top: 240px;
+            left: 60px;
+        }
+        
+        .leg {
+            width: 30px;
+            height: 60px;
+            background: #FFD7A8;
+            border: 3px solid #000;
+            border-radius: 5px;
+        }
+        
+        .boot {
+            width: 35px;
+            height: 25px;
+            background: #000;
+            position: absolute;
+            bottom: -25px;
+            left: -3px;
+            border-radius: 5px;
+        }
+        
+        .char-arm {
+            width: 25px;
+            height: 70px;
+            background: #FFD7A8;
+            border: 3px solid #000;
+            border-radius: 15px;
+            position: absolute;
+            top: 115px;
+            right: 55px;
+            transform-origin: top center;
+            animation: armWave 1s ease-in-out infinite;
+        }
+        
+        @keyframes armWave {
+            0%, 100% { transform: rotate(20deg); }
+            50% { transform: rotate(-20deg); }
+        }
+        
+        .greeting {
+            margin-top: 50px;
+            text-align: center;
+            color: white;
+            animation: bounceIn 1s ease-out;
+        }
+        
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        .greeting h1 {
+            font-size: 48px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 3px 3px 0 rgba(0,0,0,0.3);
+            transition: opacity 0.3s ease;
+        }
+        
+        .greeting p {
+            font-size: 24px;
+            margin-bottom: 40px;
+        }
+        
+        .scroll-indicator {
+            position: absolute;
+            bottom: 50px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .scroll-arrow {
+            font-size: 48px;
+            color: white;
+        }
+        
+        /* Section 2 - Cards */
+        .section-cards {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            padding: 80px 40px;
+            position: relative;
+        }
+        
+        .profile-header {
+            max-width: 1000px;
+            margin: 0 auto 60px;
+            text-align: center;
+            color: white;
+        }
+        
+        .profile-header h2 {
+            font-size: 36px;
+            color: #FF4081;
+            margin-bottom: 20px;
+            font-family: 'Press Start 2P', cursive;
+        }
+        
+        .profile-text {
+            font-size: 18px;
+            line-height: 1.8;
+            color: #c0c0c0;
+        }
+        
+        .highlight {
+            color: #FF4081;
+            font-weight: 700;
+        }
+        
+        .character-small {
+            width: 100px;
+            height: 150px;
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%) scale(0.5);
+            animation: throwCards 2s ease-out;
+        }
+        
+        @keyframes throwCards {
+            0% { transform: translateX(-50%) scale(0.5) translateY(0); }
+            50% { transform: translateX(-50%) scale(0.6) translateY(-50px); }
+            100% { transform: translateX(-50%) scale(0.5) translateY(0); }
+        }
+        
+        .cards-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 30px;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .info-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 2px solid #FF4081;
+            border-radius: 20px;
+            padding: 30px;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            position: relative;
+            overflow: hidden;
+            min-height: 120px;
+        }
+        
+        .info-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 60px rgba(255, 64, 129, 0.4);
+            background: rgba(255, 64, 129, 0.1);
+        }
+        
+        .card-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #FF4081;
+            margin-bottom: 15px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 16px;
+            line-height: 1.6;
+        }
+        
+        .card-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.5s ease;
+            color: #c0c0c0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        
+        .info-card.expanded .card-content {
+            max-height: 2000px;
+            margin-top: 20px;
+        }
+        
+        .skill-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .skill-tag {
+            background: rgba(255, 64, 129, 0.2);
+            border: 1px solid #FF4081;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            color: #fff;
+        }
+        
+        .job-item {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 64, 129, 0.05);
+            border-left: 4px solid #FF4081;
+            border-radius: 10px;
+        }
+        
+        .job-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .job-company {
+            color: #FF4081;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .job-achievements {
+            list-style: none;
+            padding-left: 0;
+            margin-top: 15px;
+        }
+        
+        .job-achievements li {
+            padding-left: 25px;
+            position: relative;
+            margin-bottom: 10px;
+            color: #c0c0c0;
+        }
+        
+        .job-achievements li:before {
+            content: "▸";
+            position: absolute;
+            left: 0;
+            color: #FF4081;
+            font-weight: bold;
+        }
+        
+        .edu-item, .cert-item {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .edu-degree, .cert-name {
+            font-weight: 600;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        
+        .edu-school, .cert-issuer {
+            color: #FF4081;
+            font-size: 14px;
+        }
+        
+        .lang-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px;
+            background: rgba(255, 64, 129, 0.05);
+            border-radius: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .lang-name {
+            font-weight: 600;
+            color: #fff;
+        }
+        
+        .lang-level {
+            color: #FF4081;
+            font-weight: 600;
+        }
+        
+        /* Section 3 - Hobbies */
+        .section-hobbies {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 80px 40px;
+            position: relative;
+        }
+        
+        .hobbies-title {
+            text-align: center;
+            font-size: 48px;
+            color: #FF4081;
+            margin-bottom: 60px;
+            font-family: 'Press Start 2P', cursive;
+            font-size: 32px;
+            line-height: 1.6;
+        }
+        
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hobby-card {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.05);
+            border: 2px solid #FF4081;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+        
+        .hobby-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 64, 129, 0.3);
+            background: rgba(255, 64, 129, 0.1);
+        }
+        
+        .hobby-icon {
+            font-size: 80px;
+            margin-bottom: 20px;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .hobby-card:nth-child(1) .hobby-icon { animation-delay: 0s; }
+        .hobby-card:nth-child(2) .hobby-icon { animation-delay: 0.5s; }
+        .hobby-card:nth-child(3) .hobby-icon { animation-delay: 1s; }
+        .hobby-card:nth-child(4) .hobby-icon { animation-delay: 1.5s; }
+        
+        .hobby-name {
+            font-size: 24px;
+            color: #FF4081;
+            font-weight: 700;
+            margin-top: 20px;
+        }
+        
+        .footer {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-size: 14px;
+        }
+        
+        .linkedin-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, #FF1744, #F50057);
+            color: white;
+            text-decoration: none;
+            border-radius: 30px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+        }
+        
+        .linkedin-link:hover {
+            transform: scale(1.1);
+            box-shadow: 0 10px 30px rgba(255, 64, 129, 0.5);
+        }
+        
+        @media (max-width: 768px) {
+            .cards-container {
+                grid-template-columns: 1fr;
+            }
+            .greeting h1 {
+                font-size: 32px;
+            }
+            .card-title {
+                font-size: 12px;
+            }
+            .hobbies-title {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Section 1: Welcome -->
+    <div class="section-welcome">
+        <div class="sparkles" id="sparkles"></div>
+        
+        <div class="greeting">
+            <h1 id="greeting-text">Cześć! Jestem Adrianna 👋</h1>
+            <p>Adrianna Kosiec</p>
+            <p style="font-size: 18px;">Project Manager | Product Owner | Agile Leader</p>
+        </div>
+        
+        <div class="scroll-indicator">
+            <div class="scroll-arrow">⬇</div>
+            <p style="color: white; margin-top: 10px;">Scroll down to explore</p>
+        </div>
+    </div>
+
+    <!-- Section 2: Cards -->
+    <div class="section-cards">
+        <div class="profile-header">
+            <h2>PROFESSIONAL PROFILE</h2>
+            <p class="profile-text">
+                Results-driven Project Manager with <span class="highlight">3+ years</span> delivering complex projects across ESG, HR, and technical engineering. Managing <span class="highlight">3 concurrent projects</span>, leading <span class="highlight">international expansion across 4 EU countries</span>. Certified in <span class="highlight">PRINCE2, AgilePM, Scrum</span> with proven expertise in stakeholder management and delivering projects up to <span class="highlight">€25K budget</span>. <span class="highlight">3rd place ABSL Poland Diamonds Award</span> for social impact leadership.
+            </p>
+        </div>
+        
+        <div class="cards-container">
+            <!-- Core Competencies Card -->
+            <div class="info-card" onclick="this.classList.toggle('expanded')">
+                <div class="card-title">🎯 CORE COMPETENCIES</div>
+                <div class="card-content">
+                    <div style="margin-bottom: 20px;">
+                        <strong style="color: #FF4081;">Project Management:</strong>
+                        <div class="skill-tags">
+                            <span class="skill-tag">PRINCE2</span>
+                            <span class="skill-tag">AgilePM</span>
+                            <span class="skill-tag">Scrum/Agile</span>
+                            <span class="skill-tag">Risk Management</span>
+                            <span class="skill-tag">Change Management</span>
+                            <span class="skill-tag">Stakeholder Engagement</span>
+                            <span class="skill-tag">Budget Management</span>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <strong style="color: #FF4081;">Technical Skills:</strong>
+                        <div class="skill-tags">
+                            <span class="skill-tag">SAP</span>
+                            <span class="skill-tag">MS Office Suite</span>
+                            <span class="skill-tag">Jira</span>
+                            <span class="skill-tag">Asana</span>
+                            <span class="skill-tag">Power BI</span>
+                            <span class="skill-tag">MS Project</span>
+                            <span class="skill-tag">Data Analysis</span>
+                            <span class="skill-tag">Project Planning Tools</span>
+                            <span class="skill-tag">Product Ownership</span>
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 20px;">
+                        <strong style="color: #FF4081;">Leadership:</strong>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Cross-functional Teams</span>
+                            <span class="skill-tag">Vendor Negotiation</span>
+                            <span class="skill-tag">Business Partnering</span>
+                        </div>
+                    </div>
+                    <div>
+                        <strong style="color: #FF4081;">Soft Skills:</strong>
+                        <div class="skill-tags">
+                            <span class="skill-tag">Strategic Communication</span>
+                            <span class="skill-tag">Problem-Solving</span>
+                            <span class="skill-tag">Decision Making</span>
+                            <span class="skill-tag">Active Listening</span>
+                            <span class="skill-tag">Adaptability</span>
+                            <span class="skill-tag">Multicultural Teams</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Professional Experience Card -->
+            <div class="info-card" onclick="this.classList.toggle('expanded')">
+                <div class="card-title">💼 PROFESSIONAL EXPERIENCE</div>
+                <div class="card-content">
+                    <div class="job-item">
+                        <div class="job-title">Junior Project Manager</div>
+                        <div class="job-company">Astek (Smith & Nephew) | Apr 2024 – Present</div>
+                        <ul class="job-achievements">
+                            <li>Expanded Employee Inclusion Groups across 4 European countries (France, Italy, Spain, Portugal) as Europe Regional Leader</li>
+                            <li>Delivered large-scale charity initiatives with budget of 25,000 PLN for Polish GBS operations</li>
+                            <li>Led HR & Marketing project increasing employee participation in inclusion programs</li>
+                            <li>Co-coordinated translation project: 3rd place ABSL Poland Diamonds Award (Social Impact)</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="job-item">
+                        <div class="job-title">Junior Project Manager</div>
+                        <div class="job-company">Volvo Buses | Jan 2024 – Apr 2024</div>
+                        <ul class="job-achievements">
+                            <li>Improved team collaboration by 30% through structured communication protocols</li>
+                            <li>Negotiated cost-effective vendor contracts maintaining quality and budget compliance</li>
+                            <li>Enhanced stakeholder engagement through regular project meetings</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="job-item">
+                        <div class="job-title">Homologation Engineer & Project Manager</div>
+                        <div class="job-company">Volvo Buses | Oct 2022 – Dec 2023</div>
+                        <ul class="job-achievements">
+                            <li>Led 8-person cross-functional engineering team delivering €170K bus door actuator project</li>
+                            <li>Delivered technical project within scope, schedule, and budget</li>
+                            <li>Coordinated international certification with European regulatory authorities</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="job-item">
+                        <div class="job-title">Trainee / Homologation Coordinator</div>
+                        <div class="job-company">Volvo Buses | Apr 2022 – Oct 2022</div>
+                        <p style="color: #999; margin-top: 10px;">Supported homologation processes and project coordination while developing core PM competencies</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Education & Certifications Card -->
+            <div class="info-card" onclick="this.classList.toggle('expanded')">
+                <div class="card-title">🎓 EDUCATION & CERTIFICATIONS</div>
+                <div class="card-content">
+                    <h3 style="color: #FF4081; margin-bottom: 15px;">Education</h3>
+                    <div class="edu-item">
+                        <div class="edu-degree">Master of Science (MSc)</div>
+                        <div class="edu-school">Management & Production Engineering</div>
+                        <div style="font-size: 13px; color: #999;">University of Economics and Business, Wrocław</div>
+                        <div style="font-size: 12px; color: #888;">March 2022 – October 2024</div>
+                    </div>
+                    <div class="edu-item">
+                        <div class="edu-degree">Bachelor of Engineering (BEng)</div>
+                        <div class="edu-school">Management & Production Engineering</div>
+                        <div style="font-size: 13px; color: #999;">University of Economics and Business, Wrocław</div>
+                        <div style="font-size: 12px; color: #888;">October 2018 – July 2021</div>
+                    </div>
+                    
+                    <h3 style="color: #FF4081; margin: 25px 0 15px;">Certifications</h3>
+                    <div class="cert-item">
+                        <div class="cert-name">Scrum Product Owner Certified (SPOC)</div>
+                        <div class="cert-issuer">SCRUMstudy | 2024</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-name">Scrum Certified Masterclass</div>
+                        <div class="cert-issuer">2023</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-name">AgilePM Foundation</div>
+                        <div class="cert-issuer">APMG International | 2021</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-name">PRINCE2 Foundation</div>
+                        <div class="cert-issuer">AXELOS | 2021</div>
+                    </div>
+                    <div class="cert-item">
+                        <div class="cert-name">Change Management Foundation</div>
+                        <div class="cert-issuer">APMG International | 2020</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Languages Card -->
+            <div class="info-card" onclick="this.classList.toggle('expanded')">
+                <div class="card-title">🌍 LANGUAGES</div>
+                <div class="card-content">
+                    <div class="lang-item">
+                        <span class="lang-name">Polish</span>
+                        <span class="lang-level">Native</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">English</span>
+                        <span class="lang-level">C1 (Advanced)</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">German</span>
+                        <span class="lang-level">A2 (Elementary)</span>
+                    </div>
+                    <div class="lang-item">
+                        <span class="lang-name">Spanish</span>
+                        <span class="lang-level">A1 (Beginner)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section 3: Hobbies -->
+    <div class="section-hobbies">
+        <h2 class="hobbies-title">MY HOBBIES & INTERESTS</h2>
+        
+        <div class="hobbies-grid">
+            <div class="hobby-card">
+                <div class="hobby-icon">✈️</div>
+                <div class="hobby-name">Traveling</div>
+            </div>
+            
+            <div class="hobby-card">
+                <div class="hobby-icon">🏂</div>
+                <div class="hobby-name">Winter Sports</div>
+            </div>
+            
+            <div class="hobby-card">
+                <div class="hobby-icon">🛼</div>
+                <div class="hobby-name">Roller Skating</div>
+            </div>
+            
+            <div class="hobby-card">
+                <div class="hobby-icon">🎮</div>
+                <div class="hobby-name">RPG Gaming</div>
+            </div>
+        </div>
+        
+        <div class="footer">
+            <a href="https://www.linkedin.com/in/adriannakosiec" target="_blank" class="linkedin-link">
+                🔗 Connect on LinkedIn
+            </a>
+            <p style="margin-top: 40px;">📍 Wrocław, Poland | Open to Hybrid & Remote Worldwide</p>
+            <p style="margin-top: 20px; font-size: 12px;">I consent to my personal data being processed for recruitment purposes.</p>
+        </div>
+    </div>
+
+    <script>
+        // Create sparkles
+        const sparklesContainer = document.getElementById('sparkles');
+        for (let i = 0; i < 50; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 3 + 's';
+            sparklesContainer.appendChild(sparkle);
+        }
+        
+        // Multi-language greeting animation
+        const greetings = [
+            "Cześć! Jestem Adrianna 👋",
+            "Hello! I'm Adrianna 👋",
+            "¡Hola! Soy Adrianna 👋",
+            "Bonjour! Je suis Adrianna 👋",
+            "Ciao! Sono Adrianna 👋",
+            "Hallo! Ich bin Adrianna 👋",
+            "Olá! Sou Adrianna 👋",
+            "こんにちは！私はアドリアナです 👋",
+            "你好！我是Adrianna 👋",
+            "안녕하세요! 저는 Adrianna입니다 👋"
+        ];
+        
+        let currentIndex = 0;
+        const greetingElement = document.getElementById('greeting-text');
+        
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % greetings.length;
+            greetingElement.style.opacity = '0';
+            setTimeout(() => {
+                greetingElement.textContent = greetings[currentIndex];
+                greetingElement.style.opacity = '1';
+            }, 300);
+        }, 2500);
+        
+        // Smooth scroll behavior
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
